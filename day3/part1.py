@@ -30,3 +30,38 @@ for y, row in enumerate(grid):
       ans += check_square((x1, y), (x2, y), grid)
 
 print("Part 1: ", ans)
+
+points = {
+  (x, y)
+  for y, row in enumerate(grid)
+  for x, char in enumerate(row)
+  if char == "#"
+}
+
+def check_square_rotated(p1, p2, points):
+  x1, y1 = p1
+  x2, y2 = p2
+
+  dx = x2 - x1
+  dy = y2 - y1
+
+  if dx <= 0 or dy < 0:
+    return 0
+
+  p3 = (x1 - dy, y1 + dx)
+  p4 = (x2 - dy, y2 + dx)
+
+  return int(p3 in points and p4 in points)
+
+ans_two = 0
+points_list = sorted(points)
+
+for i in range(len(points_list)):
+  for j in range(i + 1, len(points_list)):
+    ans_two += check_square_rotated(
+      points_list[i],
+      points_list[j],
+      points
+    )
+
+print("Part 2: ", ans_two)
