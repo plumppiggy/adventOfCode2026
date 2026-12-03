@@ -1,0 +1,8 @@
+*/target/
+*.DS_STORE
+*Thumbs.db
+
+.idea/
+.vscode/
+
+.env
